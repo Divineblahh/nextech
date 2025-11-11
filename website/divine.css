@@ -1,0 +1,338 @@
+/* ================= VARIABLES ================= */
+:root {
+  --primary-color: #3498db;       /* bright blue accent */
+  --accent-color: #2980b9;        /* darker blue */
+  --text-color: #e6e6e6;          /* light gray text */
+  --bg-color: #0c0c2a;            /* dark blue background */
+  --white: #ffffff;
+}
+
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= BODY ================= */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0a0a2a, #001a4d, #003366);
+  background-attachment: fixed;
+  background-size: cover;
+  color: var(--text-color);
+  line-height: 1.6;
+  padding: 40px 0;
+}
+
+/* ================= MAIN WRAPPER (Outer Glass) ================= */
+.main-wrapper {
+  width: 95%;
+  max-width: 1300px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.02); /* VERY transparent */
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(25px);  /* strong blur for outer glass */
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  padding: 30px;
+}
+
+/* ================= INNER CONTENT (Glossy Pop) ================= */
+.inner-content {
+  background: rgba(255, 255, 255, 0.08); /* glossy but slightly more opaque */
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);  /* subtle blur for inner gloss */
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 40px rgba(50, 120, 255, 0.25);
+  padding: 30px;
+}
+
+/* ================= MODERN GLOSSY BLACK-RED NAVBAR ================= */
+header {
+  background: rgba(40, 0, 0, 0.9); /* dark translucent black-red */
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 0, 0, 0.4);
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* LOGO */
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ff4d4d; /* bright red */
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 5px rgba(255, 0, 0, 0.5);
+}
+
+/* NAV LINKS */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links a {
+  display: inline-block;           /* Makes the link behave like a button */
+  position: relative;               /* Needed for the ::after element to position correctly */
+  padding: 12px 22px;
+  color: #fff;                      /* Text color */
+  font-weight: 600;
+  text-decoration: none;            /* Remove default underline */
+  border-radius: 10px;
+  background: linear-gradient(145deg, #0b3d91, #034d4d); /* Dark blue gradient */
+  border: 1px solid rgba(0, 200, 255, 0.3);
+  box-shadow: 0 4px 6px rgba(0, 200, 255, 0.3), inset 0 2px 4px rgba(0, 200, 255, 0.2);
+  overflow: hidden;                 /* Needed to hide ::after when it animates */
+  transition: all 0.3s ease;
+}
+
+.nav-links a::after {
+  content: '';                       /* Required for pseudo-element */
+  position: absolute;
+  bottom: 0;                         /* Stick at the bottom of the link */
+  left: 0;                           /* Start from the left edge */
+  height: 2px;                        /* Thickness of the underline */
+  width: 0;                           /* Initial width is 0 (hidden) */
+  background: #00ffff;                /* Neon cyan underline */
+  transition: width 0.3s ease;        /* Smooth width transition */
+}
+
+.nav-links a:hover {
+  background: linear-gradient(145deg, #00aaff, #0077aa); /* Lighter blue on hover */
+  box-shadow: 0 6px 12px rgba(0, 200, 255, 0.5), inset 0 2px 6px rgba(0, 255, 255, 0.3);
+  transform: translateY(-2px);       /* Slight lift effect */
+}
+
+.nav-links a:hover::after {
+  width: 100%;                        /* Expands underline to full width */
+}
+
+
+/* ================= HERO SECTION ================= */
+.hero {
+  background: 
+    linear-gradient(135deg, rgba(0,0,50,0.7), rgba(0,80,150,0.5)),
+    url("https://cdn.pixabay.com/photo/2019/07/14/16/27/pen-4337521_1280.jpg");
+  background-size: cover;
+  background-position: center;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+  padding-top: 60px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 12px 30px;
+  border-radius: 20px;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+  background: var(--primary-color);
+  color: var(--white);
+  padding: 12px 32px;
+  border-radius: 30px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  background: #1f6abf;
+  transform: scale(1.05);
+}
+
+/* ================= ABOUT SECTION ================= */
+.about {
+  padding: 100px 0;
+}
+
+.about-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.about-text {
+  flex: 1;
+  margin-right: 30px; /* spacing from image */
+}
+
+.about-text h2 {
+  margin-bottom: 25px; /* spacing below heading */
+}
+
+.about-image {
+  flex: 1;
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(50, 120, 255, 0.25);
+}
+
+/* ================= PORTFOLIO SECTION ================= */
+.portfolio {
+  padding: 100px 0;
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.portfolio h2 {
+  text-align: center;
+  margin-bottom: 60px;
+  color: var(--primary-color);
+  font-size: 36px;
+}
+
+.portfolio-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.portfolio-item {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(50, 120, 255, 0.1);
+  overflow: hidden;
+  flex-basis: calc(33.333% - 30px);
+  transition: 0.3s ease;
+}
+
+.portfolio-item:hover {
+  transform: translateY(-5px);
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.portfolio-item-content {
+  padding: 20px;
+}
+
+.portfolio-item h3 {
+  color: var(--primary-color);
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.portfolio-item p {
+  color: #ccc;
+}
+
+/* ================= CTA SECTION ================= */
+.cta {
+  background: linear-gradient(135deg, #004080, #1f6abf);
+  padding: 100px 0;
+  text-align: center;
+  color: var(--white);
+}
+
+.cta h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.cta p {
+  margin-bottom: 20px;
+}
+
+/* ================= CONTACT SECTION ================= */
+.contact {
+  padding: 100px 0;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.contact h2 {
+  text-align: center;
+  margin-bottom: 60px;
+  color: var(--primary-color);
+  font-size: 36px;
+}
+
+form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #444;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--white);
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+textarea {
+  height: 150px;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: linear-gradient(135deg, #001a4d, #004080);
+  color: var(--white);
+  text-align: center;
+  padding: 20px 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
